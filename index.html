@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bohókás Névsoroló</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --accent: #1e90ff;
+            --text: #2f3542;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: var(--text);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            resize: none;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+            margin-bottom: 1rem;
+        }
+
+        textarea:focus {
+            border-color: var(--accent);
+        }
+
+        button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #26af5f;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #resultList {
+            margin-top: 1.5rem;
+            text-align: left;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            background: white;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.4s ease forwards;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .rank {
+            font-weight: bold;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ Névsoroló ✨</h1>
+        <p>Írd be a neveket (soronként egyet):</p>
+        <textarea id="nameInput" placeholder="Kovács Béla&#10;Nagy Anna&#10;Tóth Gábor..."></textarea>
+        <br>
+        <button onclick="shuffleNames()">Keverés! 🎲</button>
+
+        <ul id="resultList"></ul>
+    </div>
+
+    <script>
+        function shuffleNames() {
+            const input = document.getElementById('nameInput').value;
+            const resultList = document.getElementById('resultList');
+            
+            // Nevek kinyerése, üres sorok kihagyása
+            let names = input.split('\n')
+                             .map(name => name.trim())
+                             .filter(name => name !== "");
+
+            if (names.length === 0) {
+                alert("Kérlek, írj be legalább egy nevet!");
+                return;
+            }
+
+            // Fisher-Yates keverő algoritmus
+            for (let i = names.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [names[i], names[j]] = [names[j], names[i]];
+            }
+
+            // Lista ürítése és feltöltése
+            resultList.innerHTML = "";
+            names.forEach((name, index) => {
+                const li = document.createElement('li');
+                li.style.animationDelay = (index * 0.1) + "s";
+                li.innerHTML = `<span class="rank">${index + 1}.</span> <span>${name}</span>`;
+                resultList.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>
